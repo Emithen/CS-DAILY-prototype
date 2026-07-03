@@ -1,0 +1,611 @@
+/* CS-DAILY 프로토타입 공통 스타일 */
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --text: #1f2937;
+  --text-sub: #6b7280;
+  --primary: #4f46e5;
+  --primary-soft: #eef2ff;
+  --correct: #16a34a;
+  --correct-soft: #f0fdf4;
+  --wrong: #dc2626;
+  --wrong-soft: #fef2f2;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui,
+    sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* ── 전역 내비게이션 ── */
+.gnb {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.gnb-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.gnb .logo {
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.gnb .logo span {
+  color: var(--primary);
+}
+
+.gnb-menu {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.gnb-menu a {
+  color: var(--text-sub);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.gnb-menu a:hover {
+  background: var(--bg);
+}
+
+.gnb-menu a.active {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.gnb .my {
+  font-size: 13px;
+  color: var(--text-sub);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: not-allowed;
+}
+
+/* ── 레이아웃 ── */
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  letter-spacing: -0.5px;
+}
+
+.page-desc {
+  color: var(--text-sub);
+  margin: 0 0 28px;
+  font-size: 15px;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 36px 0 14px;
+}
+
+/* ── 카드 공통 ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ── 홈: 카테고리 그리드 ── */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.category-card {
+  padding: 20px;
+  display: block;
+  color: var(--text);
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.category-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.category-card .icon {
+  font-size: 28px;
+}
+
+.category-card h3 {
+  margin: 10px 0 4px;
+  font-size: 17px;
+}
+
+.category-card p {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: var(--text-sub);
+}
+
+.category-card .meta {
+  font-size: 13px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ── 홈: 위키 바로가기 ── */
+.concept-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ── 퀴즈 풀이 ── */
+.quiz-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.quiz-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+.quiz-exit {
+  font-size: 13.5px;
+  color: var(--text-sub);
+}
+
+.question-card {
+  padding: 28px;
+}
+
+.question-text {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 20px;
+  letter-spacing: -0.3px;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.choice {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  transition: border-color 0.1s, background 0.1s;
+}
+
+.choice .num {
+  font-weight: 700;
+  color: var(--text-sub);
+  flex-shrink: 0;
+}
+
+.choice:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+
+.choice.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.choice.correct {
+  border-color: var(--correct);
+  background: var(--correct-soft);
+}
+
+.choice.wrong {
+  border-color: var(--wrong);
+  background: var(--wrong-soft);
+}
+
+.choice:disabled {
+  cursor: default;
+}
+
+.quiz-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 11px 22px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #4338ca;
+}
+
+.btn-primary:disabled {
+  background: #c7d2fe;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ── 채점/해설 ── */
+.feedback-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 800;
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.feedback-banner.correct {
+  background: var(--correct-soft);
+  color: var(--correct);
+}
+
+.feedback-banner.wrong {
+  background: var(--wrong-soft);
+  color: var(--wrong);
+}
+
+.explanation {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-top: 18px;
+}
+
+.explanation h4 {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  color: var(--text-sub);
+  font-weight: 700;
+}
+
+.explanation p {
+  margin: 0;
+  font-size: 14.5px;
+}
+
+.related-concepts {
+  margin-top: 18px;
+}
+
+.related-concepts h4 {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  color: var(--text-sub);
+  font-weight: 700;
+}
+
+.concept-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  color: var(--text);
+  transition: border-color 0.15s;
+}
+
+.concept-link-card:hover {
+  border-color: var(--primary);
+}
+
+.concept-link-card .t {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.concept-link-card .s {
+  font-size: 13px;
+  color: var(--text-sub);
+  margin-top: 2px;
+}
+
+.concept-link-card .arrow {
+  color: var(--primary);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ── 완료 상태 ── */
+.quiz-done {
+  padding: 48px 28px;
+  text-align: center;
+}
+
+.quiz-done .icon {
+  font-size: 44px;
+}
+
+.quiz-done h2 {
+  margin: 12px 0 6px;
+}
+
+.quiz-done p {
+  color: var(--text-sub);
+  margin: 0 0 24px;
+}
+
+.quiz-done .actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* ── 위키 홈 ── */
+.wiki-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.search-box {
+  width: 100%;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.search-box:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-sub);
+  cursor: pointer;
+}
+
+.filter-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.concept-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.concept-card {
+  padding: 18px 20px;
+  display: block;
+  color: var(--text);
+  transition: border-color 0.15s;
+}
+
+.concept-card:hover {
+  border-color: var(--primary);
+}
+
+.concept-card .tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+.concept-card h3 {
+  margin: 8px 0 4px;
+  font-size: 16.5px;
+}
+
+.concept-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+.empty-msg {
+  color: var(--text-sub);
+  text-align: center;
+  padding: 40px 0;
+}
+
+/* ── 개념 상세 ── */
+.breadcrumb {
+  font-size: 13.5px;
+  color: var(--text-sub);
+  margin-bottom: 14px;
+}
+
+.breadcrumb a {
+  color: var(--text-sub);
+}
+
+.breadcrumb a:hover {
+  color: var(--primary);
+}
+
+.concept-detail {
+  padding: 32px;
+}
+
+.concept-detail h1 {
+  margin: 0 0 14px;
+  font-size: 26px;
+  letter-spacing: -0.5px;
+}
+
+.summary-callout {
+  background: var(--primary-soft);
+  border-left: 3px solid var(--primary);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.concept-body h2 {
+  font-size: 18px;
+  margin: 28px 0 10px;
+  letter-spacing: -0.3px;
+}
+
+.concept-body p {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.concept-footer {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.concept-footer h4 {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  color: var(--text-sub);
+  font-weight: 700;
+}
+
+.quiz-cta {
+  margin-top: 24px;
+  background: var(--primary-soft);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.quiz-cta .txt b {
+  display: block;
+  font-size: 15.5px;
+}
+
+.quiz-cta .txt span {
+  font-size: 13.5px;
+  color: var(--text-sub);
+}
+
+@media (max-width: 560px) {
+  .concept-detail {
+    padding: 22px;
+  }
+  .question-card {
+    padding: 20px;
+  }
+}

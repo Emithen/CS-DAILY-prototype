@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS-DAILY — 개념 위키</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="gnb">
+    <div class="gnb-inner">
+      <a class="logo" href="index.html">CS<span>-</span>DAILY</a>
+      <div class="gnb-menu">
+        <a href="index.html">퀴즈</a>
+        <a href="wiki.html" class="active">위키</a>
+      </div>
+      <span class="my" title="2차 범위">마이페이지</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1 class="page-title">개념 위키</h1>
+    <p class="page-desc">면접에서 바로 답할 수 있는 수준으로 개념을 정리했어요. 읽고 나서 바로 퀴즈로 확인해보세요.</p>
+
+    <div class="wiki-toolbar">
+      <input class="search-box" id="search" type="search" placeholder="개념 검색 (예: TCP, 데드락, 해시)" />
+      <div class="filter-tabs" id="filter-tabs"></div>
+    </div>
+
+    <div class="concept-list" id="concept-list"></div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script>
+    let activeCategory = "all";
+    let keyword = "";
+
+    const tabsEl = document.getElementById("filter-tabs");
+    const listEl = document.getElementById("concept-list");
+
+    function renderTabs() {
+      const tabs = [{ id: "all", name: "전체" }, ...CATEGORIES];
+      tabsEl.innerHTML = tabs
+        .map(
+          (t) =>
+            `<button class="filter-tab ${t.id === activeCategory ? "active" : ""}" data-id="${t.id}">${t.name}</button>`
+        )
+        .join("");
+      tabsEl.querySelectorAll(".filter-tab").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.id;
+          renderTabs();
+          renderList();
+        })
+      );
+    }
+
+    function renderList() {
+      const filtered = CONCEPTS.filter((c) => {
+        const byCat = activeCategory === "all" || c.categoryId === activeCategory;
+        const kw = keyword.trim().toLowerCase();
+        const byKw =
+          !kw ||
+          c.title.toLowerCase().includes(kw) ||
+          c.summary.toLowerCase().includes(kw);
+        return byCat && byKw;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="empty-msg">검색 결과가 없어요. 다른 키워드로 찾아보세요.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((c) => {
+          const cat = getCategory(c.categoryId);
+          const qCount = getQuestionsByConcept(c.id).length;
+          return `
+          <a class="card concept-card" href="concept.html?id=${c.id}">
+            <span class="tag">${cat.name}</span>
+            <h3>${c.title}</h3>
+            <p>${c.summary}</p>
+            <p style="margin-top:8px;font-size:12.5px;color:var(--primary);font-weight:600;">연결된 문제 ${qCount}개</p>
+          </a>`;
+        })
+        .join("");
+    }
+
+    document.getElementById("search").addEventListener("input", (e) => {
+      keyword = e.target.value;
+      renderList();
+    });
+
+    renderTabs();
+    renderList();
+  </script>
+</body>
+</html>

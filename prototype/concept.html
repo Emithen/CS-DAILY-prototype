@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS-DAILY — 개념 상세</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="gnb">
+    <div class="gnb-inner">
+      <a class="logo" href="index.html">CS<span>-</span>DAILY</a>
+      <div class="gnb-menu">
+        <a href="index.html">퀴즈</a>
+        <a href="wiki.html" class="active">위키</a>
+      </div>
+      <span class="my" title="2차 범위">마이페이지</span>
+    </div>
+  </nav>
+
+  <main class="container" id="concept-root"></main>
+
+  <script src="js/data.js"></script>
+  <script>
+    const conceptId = new URLSearchParams(location.search).get("id");
+    const concept = getConcept(conceptId);
+    const rootEl = document.getElementById("concept-root");
+
+    if (!concept) {
+      rootEl.innerHTML = `
+        <div class="card quiz-done">
+          <div class="icon">🤔</div>
+          <h2>개념을 찾을 수 없어요</h2>
+          <div class="actions"><a class="btn btn-primary" href="wiki.html">위키 홈으로</a></div>
+        </div>`;
+    } else {
+      const cat = getCategory(concept.categoryId);
+      const linkedQuestions = getQuestionsByConcept(concept.id);
+
+      const bodyHtml = concept.body
+        .map(
+          (sec) => `
+          <h2>${sec.h}</h2>
+          ${sec.p.map((p) => `<p>${p}</p>`).join("")}`
+        )
+        .join("");
+
+      const relatedHtml = concept.related
+        .map((id) => {
+          const r = getConcept(id);
+          return r ? `<a class="chip" href="concept.html?id=${r.id}">${r.title}</a>` : "";
+        })
+        .join("");
+
+      document.title = `CS-DAILY — ${concept.title}`;
+      rootEl.innerHTML = `
+        <div class="breadcrumb">
+          <a href="wiki.html">위키</a> · <a href="wiki.html">${cat.name}</a> · ${concept.title}
+        </div>
+        <article class="card concept-detail">
+          <h1>${concept.title}</h1>
+          <div class="summary-callout">${concept.summary}</div>
+          <div class="concept-body">${bodyHtml}</div>
+
+          <div class="concept-footer">
+            <h4>관련 개념</h4>
+            <div class="concept-quick">${relatedHtml || "<span style='color:var(--text-sub);font-size:14px;'>아직 없어요</span>"}</div>
+          </div>
+
+          <div class="quiz-cta">
+            <div class="txt">
+              <b>읽은 내용, 바로 확인해볼까요?</b>
+              <span>이 개념과 연결된 문제 ${linkedQuestions.length}개가 준비되어 있어요.</span>
+            </div>
+            <a class="btn btn-primary" href="quiz.html?concept=${concept.id}">이 개념 퀴즈 풀기 →</a>
+          </div>
+        </article>`;
+    }
+  </script>
+</body>
+</html>
